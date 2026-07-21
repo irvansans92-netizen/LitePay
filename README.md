@@ -1,66 +1,42 @@
-## Foundry
+# LitePay
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Stablecoin/zkLTC payment link app built for LitVM LiteForge testnet.
 
-Foundry consists of:
+## What is this?
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+LitePay lets a merchant create a payment request (like an invoice link), and anyone can pay it directly on-chain. No account or wallet setup required for the payer beyond a standard EVM wallet.
 
-## Documentation
+Built for the LitVM Builders Program — filling the Payments category in the LitVM ecosystem.
 
-https://book.getfoundry.sh/
+## Network
 
-## Usage
+| Parameter | Value |
+|---|---|
+| Network | LitVM LiteForge (Testnet) |
+| Chain ID | 4441 |
+| RPC URL | https://liteforge.rpc.caldera.xyz/http |
+| Explorer | https://liteforge.explorer.caldera.xyz |
 
-### Build
+## Deployed Contract
 
-```shell
-$ forge build
-```
+- **PaymentLink**: `0x054427005DBF828cf893E485d43f20a2A9326791`
+- [View on Explorer](https://liteforge.explorer.caldera.xyz/address/0x054427005DBF828cf893E485d43f20a2A9326791)
 
-### Test
+## Features (MVP)
 
-```shell
-$ forge test
-```
+- Merchant creates a payment request with an amount and description
+- Anyone can pay the request in zkLTC
+- Merchant can cancel a pending request
+- Full on-chain payment status tracking (Pending / Paid / Cancelled)
 
-### Format
+## Tech Stack
 
-```shell
-$ forge fmt
-```
+- Solidity ^0.8.19
+- Foundry (Forge, Cast, Anvil)
 
-### Gas Snapshots
+## Getting Started
 
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+```bash
+forge install
+forge build
+forge test -vv
